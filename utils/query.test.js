@@ -44,6 +44,11 @@ describe('query()', () => {
     assert.throws(() => query('api.', data), ReferenceError);
   });
 
+  it('does not resolve inherited object properties', () => {
+    assert.throws(() => query('api.Thing.constructor', data), ReferenceError);
+    assert.throws(() => query('api.Thing.__proto__', data), ReferenceError);
+  });
+
   it('returns the expected namespace', () => {
     const obj = query('api', data);
 
