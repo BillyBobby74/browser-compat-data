@@ -17,12 +17,12 @@ export default (path, data = bcd) => {
   let lookup = data;
   while (pathElements.length) {
     const next = /** @type {string} */ (pathElements.shift());
-    lookup = lookup[next];
-    if (lookup === undefined) {
+    if (!Object.hasOwn(lookup, next)) {
       throw new ReferenceError(
         `${path} is not a valid tree identifier (failed at '${next}')`,
       );
     }
+    lookup = lookup[next];
   }
   return lookup;
 };
